@@ -15,7 +15,7 @@ button.sec{background:#fff;color:var(--acc);border:2px solid var(--acc)}
 .msg{font-size:14px;color:var(--muted);margin-top:10px;min-height:20px}
 .err{color:#a33;font-weight:600}
 </style></head><body><div class="wrap">
-<h1>Ariv Label Print</h1><div class="sub">Generic · opened from Power Apps · works offline · stores nothing · v3</div>
+<h1>Ariv Label Print</h1><div class="sub">Generic · opened from Power Apps · works offline · stores nothing · v3.1</div>
 <div id="info" class="card">Waiting for data from Power Apps…</div>
 <button id="bPdf" hidden>📄 Labels as PDF</button>
 <button id="bXls" class="sec" hidden>📊 Labels as Excel</button>
@@ -2777,12 +2777,13 @@ function makeXlsx(){const maxL=Math.max(...D.labels.map(L=>L.l.length));
  const ws=XLSX.utils.aoa_to_sheet(rows);const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,'Labels');
  const buf=XLSX.write(wb,{bookType:'xlsx',type:'array'});
  return new File([buf],D.name+'.xlsx',{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'})}
+function dlLink(file){const u=URL.createObjectURL(file);return ' · <a href="'+u+'" download="'+esc(file.name)+'">⬇ Download '+esc(file.name)+'</a>'}
 async function deliver(file){
  if(navigator.canShare&&navigator.canShare({files:[file]})){
-  try{await navigator.share({files:[file],title:file.name});$('m').textContent='Sent '+file.name;return}
-  catch(e){if(e.name==='AbortError'){$('m').textContent='Cancelled';return}}}
+  try{await navigator.share({files:[file],title:file.name});$('m').innerHTML='Sent '+esc(file.name)+dlLink(file);return}
+  catch(e){if(e.name==='AbortError'){$('m').innerHTML='Share closed'+dlLink(file);return}}}
  const a=document.createElement('a');a.href=URL.createObjectURL(file);a.download=file.name;document.body.appendChild(a);a.click();a.remove();
- $('m').textContent='Saved '+file.name+' to Downloads'}
+ $('m').innerHTML='Saved '+esc(file.name)+' to Downloads'+dlLink(file)}
 function run(fn){try{deliver(fn())}catch(e){$('m').innerHTML='<span class="err">Error: '+esc(e.message)+'</span>'}}
 function show(){const raw=readData();$('m').textContent='';
  if(!raw){$('info').innerHTML='No data. Open this page from <b>Power Apps → Print</b>.';$('bPdf').hidden=$('bXls').hidden=true;return}

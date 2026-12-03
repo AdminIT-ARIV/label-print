@@ -1,5 +1,5 @@
 // Ariv Label Print v3 — app shell cached on the phone; login pages never cached.
-const C='ariv-label-print-v3';
+const C='ariv-label-print-v3-1';
 const SHELL=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>Promise.all(SHELL.map(u=>
   fetch(u,{redirect:'manual'}).then(r=>{if(r.ok)return c.put(u,r)}).catch(()=>{})))).then(()=>self.skipWaiting()))});
