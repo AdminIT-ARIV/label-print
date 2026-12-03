@@ -16,7 +16,7 @@ button.sec{background:#fff;color:var(--acc);border:2px solid var(--acc)}
 .err{color:#a33;font-weight:600}
 hr{border:none;border-top:1px solid #ddd;margin:8px 0}
 </style></head><body><div class="wrap">
-<h1>Ariv Label Print</h1><div class="sub">Generic · opened from Power Apps · works offline · stores nothing · v3.4</div>
+<h1>Ariv Label Print</h1><div class="sub">Generic · opened from Power Apps · works offline · stores nothing · v3.5</div>
 <div id="info" class="card">Waiting for data from Power Apps…</div>
 <div id="btns"></div>
 <div class="msg" id="m"></div>
@@ -2789,8 +2789,8 @@ function show(){const raw=readData();$('m').textContent='';$('btns').innerHTML='
  if(!D){$('info').innerHTML='<span class="err">Data in link is not readable. Go back to Power Apps and tap Print again.</span>';return}
  $('info').innerHTML=D.map(dc=>{const f=dc.labels[0];return `<b>${esc(dc.name)}</b> · ${dc.labels.length} label(s) · ${f.w} × ${f.h} mm<br><small>First: ${esc(f.q)}${f.l.length?' · '+f.l.map(esc).join(' · '):''}</small>`}).join('<hr>');
  FILES=safe(()=>D.map(makePdf))||[];if(!FILES.length)return;
- // 1) auto-download every PDF (no tap)
- if(raw.auto!==false){download(FILES);$('m').innerHTML='Downloaded:'+dlLinks(FILES)}
+ // 1) auto-download only if app sends auto:true (off by default: Intune may block local saves)
+ if(raw.auto===true){download(FILES);$('m').innerHTML='Downloaded:'+dlLinks(FILES)}else{$('m').innerHTML='Ready — tap Send, or save:'+dlLinks(FILES)}
  // 2) one tap → send to printer app (WePrint) via share sheet
  btn('📤 Send '+(FILES.length>1?'all '+FILES.length+' PDFs':'PDF')+' to printer app','',()=>share(FILES));
  if(FILES.length>1)FILES.forEach(f=>btn('📤 '+f.name,'sec',()=>share([f])));
